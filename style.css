@@ -1,0 +1,301 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root,
+[data-theme="light"] {
+  --color-bg: #f5f0e8;
+  --color-bg-glow-1: rgba(255, 255, 255, 0.4);
+  --color-bg-glow-2: rgba(210, 190, 160, 0.15);
+  --color-bg-line: rgba(180, 160, 130, 0.03);
+  --color-text: #3d3229;
+  --color-text-secondary: #5c4f42;
+  --color-text-muted: #8b7e6a;
+  --color-text-faint: #a89882;
+  --color-card: #faf6ef;
+  --color-card-inset: rgba(255, 255, 255, 0.6);
+  --color-shadow: rgba(61, 50, 41, 0.1);
+  --color-shadow-soft: rgba(61, 50, 41, 0.06);
+  --color-divider: rgba(139, 126, 106, 0.35);
+  --color-curl-mid: rgba(210, 195, 170, 0.5);
+  --color-curl-light: #e8dfd0;
+  --color-curl-dark: #d4c9b8;
+  --color-curl-shadow: rgba(61, 50, 41, 0.08);
+  --color-btn-text: #faf6ef;
+  --color-btn-top: #a08060;
+  --color-btn-bottom: #8b6f4e;
+  --color-btn-shadow: rgba(139, 111, 78, 0.35);
+  --color-btn-inset: rgba(255, 255, 255, 0.2);
+  --color-toggle-bg: rgba(139, 126, 106, 0.15);
+  --color-toggle-border: rgba(139, 126, 106, 0.3);
+  --color-toggle-hover: rgba(139, 126, 106, 0.25);
+}
+
+[data-theme="dark"] {
+  --color-bg: #14110e;
+  --color-bg-glow-1: rgba(80, 65, 45, 0.25);
+  --color-bg-glow-2: rgba(50, 40, 30, 0.4);
+  --color-bg-line: rgba(255, 255, 255, 0.02);
+  --color-text: #e8dfd0;
+  --color-text-secondary: #c4b8a4;
+  --color-text-muted: #9a8b78;
+  --color-text-faint: #7a6d5c;
+  --color-card: #221e18;
+  --color-card-inset: rgba(255, 255, 255, 0.04);
+  --color-shadow: rgba(0, 0, 0, 0.45);
+  --color-shadow-soft: rgba(0, 0, 0, 0.25);
+  --color-divider: rgba(154, 139, 120, 0.25);
+  --color-curl-mid: rgba(60, 52, 42, 0.8);
+  --color-curl-light: #2a241c;
+  --color-curl-dark: #1a1612;
+  --color-curl-shadow: rgba(0, 0, 0, 0.3);
+  --color-btn-text: #1a1612;
+  --color-btn-top: #d4b896;
+  --color-btn-bottom: #b89868;
+  --color-btn-shadow: rgba(184, 152, 104, 0.25);
+  --color-btn-inset: rgba(255, 255, 255, 0.15);
+  --color-toggle-bg: rgba(232, 223, 208, 0.08);
+  --color-toggle-border: rgba(232, 223, 208, 0.15);
+  --color-toggle-hover: rgba(232, 223, 208, 0.14);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Nanum Myeongjo", serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--color-bg-glow-1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, var(--color-bg-glow-2) 0%, transparent 40%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--color-bg-line) 2px,
+      var(--color-bg-line) 4px
+    );
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.app {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  transition: color 0.35s ease;
+}
+
+.header-subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  transition: color 0.35s ease;
+}
+
+.btn-theme-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  background: var(--color-toggle-bg);
+  border: 1px solid var(--color-toggle-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-theme-toggle:hover {
+  background: var(--color-toggle-hover);
+  transform: scale(1.05);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.quote-card {
+  position: relative;
+  width: 100%;
+  background: var(--color-card);
+  border-radius: 2px 2px 8px 2px;
+  box-shadow:
+    0 2px 4px var(--color-shadow-soft),
+    0 8px 24px var(--color-shadow),
+    inset 0 1px 0 var(--color-card-inset);
+  overflow: hidden;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.quote-card-inner {
+  position: relative;
+  padding: 2.5rem 1.75rem 2rem;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quote-text {
+  font-family: "Nanum Pen Script", cursive;
+  font-size: 1.65rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  text-align: center;
+  border: none;
+  quotes: none;
+  transition: color 0.35s ease;
+}
+
+.quote-text::before,
+.quote-text::after {
+  content: none;
+}
+
+.quote-author {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+  transition: color 0.35s ease;
+}
+
+.quote-prize {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  transition: color 0.35s ease;
+}
+
+.quote-card-footer {
+  margin-top: 2rem;
+}
+
+.quote-divider {
+  border: none;
+  border-top: 1px solid var(--color-divider);
+  margin-bottom: 0.75rem;
+  transition: border-color 0.35s ease;
+}
+
+.quote-card-note {
+  font-family: "Nanum Pen Script", cursive;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  transition: color 0.35s ease;
+}
+
+.quote-page {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-faint);
+  text-align: center;
+  letter-spacing: 0.05em;
+  transition: color 0.35s ease;
+}
+
+.page-curl {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--color-curl-mid) 50%,
+    var(--color-curl-light) 55%,
+    var(--color-curl-dark) 100%
+  );
+  box-shadow: -2px -2px 6px var(--color-curl-shadow);
+  border-radius: 0 0 8px 0;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.btn-new-quote {
+  font-family: "Nanum Myeongjo", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-btn-text);
+  background: linear-gradient(180deg, var(--color-btn-top) 0%, var(--color-btn-bottom) 100%);
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  box-shadow:
+    0 2px 8px var(--color-btn-shadow),
+    inset 0 1px 0 var(--color-btn-inset);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.35s ease, color 0.35s ease;
+}
+
+.btn-new-quote:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 12px var(--color-btn-shadow),
+    inset 0 1px 0 var(--color-btn-inset);
+}
+
+.btn-new-quote:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 4px var(--color-btn-shadow),
+    inset 0 1px 0 var(--color-btn-inset);
+}
+
+.quote-card.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 421px) {
+  .app {
+    padding-top: 3rem;
+  }
+
+  .quote-text {
+    font-size: 1.85rem;
+  }
+}

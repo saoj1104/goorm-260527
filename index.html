@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>명언수첩</title>
+  <script>
+    (function () {
+      var theme = localStorage.getItem("quote-theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-text">
+        <h1 class="header-title">명언수첩</h1>
+        <p class="header-subtitle">오늘의 한 줄</p>
+      </div>
+      <button
+        type="button"
+        class="btn-theme-toggle"
+        id="btn-theme-toggle"
+        aria-label="테마 전환"
+      >☀</button>
+    </header>
+
+    <main class="main">
+      <article class="quote-card" aria-live="polite">
+        <div class="quote-card-inner">
+          <blockquote class="quote-text" id="quote-text"></blockquote>
+          <p class="quote-author" id="quote-author"></p>
+          <p class="quote-prize" id="quote-prize"></p>
+          <div class="quote-card-footer">
+            <hr class="quote-divider">
+            <p class="quote-card-note">잊고 싶지 않은 순간들</p>
+            <p class="quote-page" id="quote-page" aria-label="현재 페이지"></p>
+          </div>
+        </div>
+        <div class="page-curl" aria-hidden="true"></div>
+      </article>
+
+      <button type="button" class="btn-new-quote" id="btn-new-quote">
+        다른 명언 보기
+      </button>
+    </main>
+  </div>
+
+  <!-- index.html을 브라우저에서 더블클릭하거나 Live Server로 실행하세요 -->
+  <script src="script.js"></script>
+</body>
+</html>
